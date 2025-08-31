@@ -1,7 +1,6 @@
 package main
 
 import (
-	"chat-observer/graph"
 	"log"
 	"net/http"
 	"os"
@@ -11,7 +10,10 @@ import (
 	"github.com/99designs/gqlgen/graphql/handler/lru"
 	"github.com/99designs/gqlgen/graphql/handler/transport"
 	"github.com/99designs/gqlgen/graphql/playground"
+	"github.com/go-pg/pg/v10"
 	"github.com/vektah/gqlparser/v2/ast"
+
+	"chat-observer/graph"
 )
 
 const defaultPort = "8080"
@@ -22,7 +24,12 @@ func main() {
 		port = defaultPort
 	}
 
-	srv := handler.New(graph.NewExecutableSchema(graph.Config{Resolvers: &graph.Resolver{}}))
+	db := pg.Connect(&pg.Options{
+		Database: "chat_observer",
+	})
+	defer db.Close()
+
+	srv := handler.New(graph.NewExecutableSchema(graph.Config{Resolvers: &graph.Resolver{DB: db}}))
 
 	srv.AddTransport(transport.Options{})
 	srv.AddTransport(transport.GET{})
