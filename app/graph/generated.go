@@ -4,7 +4,7 @@ package graph
 
 import (
 	"bytes"
-	"chat-observer/graph/model"
+	"chat-observer/app/graph/model"
 	"context"
 	"embed"
 	"errors"
@@ -259,7 +259,7 @@ var parsedSchema = gqlparser.MustLoadSchema(sources...)
 func (ec *executionContext) field_Mutation_uploadWebhooks_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNNewWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmodelᚐNewWebhookᚄ)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input", ec.unmarshalNNewWebhook2ᚕᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐNewWebhookᚄ)
 	if err != nil {
 		return nil, err
 	}
@@ -402,7 +402,7 @@ func (ec *executionContext) _Mutation_uploadWebhooks(ctx context.Context, field 
 	}
 	res := resTmp.(*model.BaseResponse)
 	fc.Result = res
-	return ec.marshalNBaseResponse2ᚖchatᚑobserverᚋgraphᚋmodelᚐBaseResponse(ctx, field.Selections, res)
+	return ec.marshalNBaseResponse2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐBaseResponse(ctx, field.Selections, res)
 }
 
 func (ec *executionContext) fieldContext_Mutation_uploadWebhooks(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
@@ -461,7 +461,7 @@ func (ec *executionContext) _Query_webhooks(ctx context.Context, field graphql.C
 	}
 	res := resTmp.([]*model.Webhook)
 	fc.Result = res
-	return ec.marshalNWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmodelᚐWebhookᚄ(ctx, field.Selections, res)
+	return ec.marshalNWebhook2ᚕᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐWebhookᚄ(ctx, field.Selections, res)
 }
 
 func (ec *executionContext) fieldContext_Query_webhooks(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
@@ -3234,11 +3234,11 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
-func (ec *executionContext) marshalNBaseResponse2chatᚑobserverᚋgraphᚋmodelᚐBaseResponse(ctx context.Context, sel ast.SelectionSet, v model.BaseResponse) graphql.Marshaler {
+func (ec *executionContext) marshalNBaseResponse2chatᚑobserverᚋappᚋgraphᚋmodelᚐBaseResponse(ctx context.Context, sel ast.SelectionSet, v model.BaseResponse) graphql.Marshaler {
 	return ec._BaseResponse(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNBaseResponse2ᚖchatᚑobserverᚋgraphᚋmodelᚐBaseResponse(ctx context.Context, sel ast.SelectionSet, v *model.BaseResponse) graphql.Marshaler {
+func (ec *executionContext) marshalNBaseResponse2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐBaseResponse(ctx context.Context, sel ast.SelectionSet, v *model.BaseResponse) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			ec.Errorf(ctx, "the requested element is null which the schema does not allow")
@@ -3280,14 +3280,14 @@ func (ec *executionContext) marshalNID2string(ctx context.Context, sel ast.Selec
 	return res
 }
 
-func (ec *executionContext) unmarshalNNewWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmodelᚐNewWebhookᚄ(ctx context.Context, v any) ([]*model.NewWebhook, error) {
+func (ec *executionContext) unmarshalNNewWebhook2ᚕᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐNewWebhookᚄ(ctx context.Context, v any) ([]*model.NewWebhook, error) {
 	var vSlice []any
 	vSlice = graphql.CoerceList(v)
 	var err error
 	res := make([]*model.NewWebhook, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNNewWebhook2ᚖchatᚑobserverᚋgraphᚋmodelᚐNewWebhook(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNNewWebhook2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐNewWebhook(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -3295,7 +3295,7 @@ func (ec *executionContext) unmarshalNNewWebhook2ᚕᚖchatᚑobserverᚋgraph�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalNNewWebhook2ᚖchatᚑobserverᚋgraphᚋmodelᚐNewWebhook(ctx context.Context, v any) (*model.NewWebhook, error) {
+func (ec *executionContext) unmarshalNNewWebhook2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐNewWebhook(ctx context.Context, v any) (*model.NewWebhook, error) {
 	res, err := ec.unmarshalInputNewWebhook(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
@@ -3316,7 +3316,7 @@ func (ec *executionContext) marshalNString2string(ctx context.Context, sel ast.S
 	return res
 }
 
-func (ec *executionContext) marshalNWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmodelᚐWebhookᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Webhook) graphql.Marshaler {
+func (ec *executionContext) marshalNWebhook2ᚕᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐWebhookᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Webhook) graphql.Marshaler {
 	ret := make(graphql.Array, len(v))
 	var wg sync.WaitGroup
 	isLen1 := len(v) == 1
@@ -3340,7 +3340,7 @@ func (ec *executionContext) marshalNWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmode
 			if !isLen1 {
 				defer wg.Done()
 			}
-			ret[i] = ec.marshalNWebhook2ᚖchatᚑobserverᚋgraphᚋmodelᚐWebhook(ctx, sel, v[i])
+			ret[i] = ec.marshalNWebhook2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐWebhook(ctx, sel, v[i])
 		}
 		if isLen1 {
 			f(i)
@@ -3360,7 +3360,7 @@ func (ec *executionContext) marshalNWebhook2ᚕᚖchatᚑobserverᚋgraphᚋmode
 	return ret
 }
 
-func (ec *executionContext) marshalNWebhook2ᚖchatᚑobserverᚋgraphᚋmodelᚐWebhook(ctx context.Context, sel ast.SelectionSet, v *model.Webhook) graphql.Marshaler {
+func (ec *executionContext) marshalNWebhook2ᚖchatᚑobserverᚋappᚋgraphᚋmodelᚐWebhook(ctx context.Context, sel ast.SelectionSet, v *model.Webhook) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			ec.Errorf(ctx, "the requested element is null which the schema does not allow")
