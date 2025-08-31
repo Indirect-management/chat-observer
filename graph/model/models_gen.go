@@ -2,25 +2,22 @@
 
 package model
 
+type BaseResponse struct {
+	Success bool `json:"success"`
+}
+
 type Mutation struct {
 }
 
-type NewTodo struct {
-	Text   string `json:"text"`
-	UserID string `json:"userId"`
+type NewWebhook struct {
+	ID   string `json:"id"`
+	Text string `json:"text"`
 }
 
 type Query struct {
 }
 
-type Todo struct {
+type Webhook struct {
 	ID   string `json:"id"`
 	Text string `json:"text"`
-	Done bool   `json:"done"`
-	User *User  `json:"user"`
-}
-
-type User struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
 }
