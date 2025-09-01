@@ -1,2 +1,6 @@
 # Intellij Idea
 .idea
+chat-observer.iml
+
+# Local configuration
+local.dev.env

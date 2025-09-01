@@ -6,7 +6,7 @@ package graph
 
 import (
 	"chat-observer/app/graph/model"
-	"chat-observer/models"
+	"chat-observer/app/models"
 	"context"
 	"time"
 )
